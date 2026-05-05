@@ -1,0 +1,82 @@
+Task 2
+BFS
+graph adjacency:
+A: C B D
+B: A C E G
+C: A B D
+D: C A
+E: G F B
+F: G E
+G: F B
+
+we use a queue and a boolean array marked[]
+we enqueue the source, mark it, then repeatedly dequeue a node
+visit it, and enqueue all its unvisited neighbours in list order.
+
+initial state
+enqueue A. mark A
+marked = {A}
+queue: A
+
+dequeue A
+visit A.
+neighbours of A: C, B, D
+C is unvisited — enqueue C, mark C
+B is unvisited — enqueue B, mark B
+D is unvisited — enqueue D, mark D
+marked = {A, C, B, D}
+queue: C, B, D
+
+dequeue C
+visit C.
+neighbours of C: A, B, D
+A is marked
+B is marked
+D is marked
+no unvisited neighbours.
+queue: B, D
+
+dequeue B
+visit B.
+neighbours of B: A, C, E, G
+A is marked
+C is marked
+E is unvisited — enqueue E, mark E
+G is unvisited — enqueue G, mark G
+marked = {A, C, B, D, E, G}
+queue: D, E, G
+
+dequeue D
+visit D.
+neighbours of D: C, A
+C is marked
+A is marked
+no unvisited neighbours
+queue: E, G
+
+dequeue E
+visit E.
+neighbours of E: G, F, B
+G is marked
+F is unvisited — enqueue F, mark F
+B is marked
+marked = {A, C, B, D, E, G, F}
+queue: G, F
+
+dequeue G
+visit G.
+neighbours of G: F, B
+F is marked
+B is marked
+no unvisited neighbours
+queue: F
+
+dequeue F
+visit F.
+neighbours of F: G, E
+G is marked
+E is marked
+no unvisited neighbours
+done
+
+BFS visit order: A - C - B - D - E - G - F

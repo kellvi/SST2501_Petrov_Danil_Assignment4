@@ -1,0 +1,55 @@
+Task 4
+
+edges:
+Edinburgh–Stirling:37
+Edinburgh–Kinross:28
+Stirling–Kinross:18
+Stirling–Perth:35
+Kinross–Perth:22
+Kinross–Dundee:27
+Perth–Dundee:22
+
+we maintain a distance table dist[] and a visited set
+initially all distances are infinity except Edinburgh =0
+initial state
+dist[Edinburgh]=0
+others = infinity
+pick unvisited with smallest dist: Edinburgh
+
+visit Edinburgh
+mark Edinburgh. dist = 0
+neighbours: Stirling (37), Kinross (28)
+update Stirling: dist=37
+update Kinross: dist=28
+pick unvisited with smallest dist: Kinross
+
+visit Kinross
+mark Kinross. dist=28
+neighbours: Stirling, Perth, Dundee
+Stirling: 28+18=46. (37 is smaller, skip)
+Perth: 28+22=50. update Perth: dist=50
+Dundee: 28+27=55. update Dundee: dist=55
+pick unvisited with smallest dist: Stirling
+
+visit Stirling
+mark Stirling. dist=37
+neighbours: Edinburgh, Kinross, Perth
+Edinburgh is marked
+Kinross is marked
+Perth: 37+35=72. 50 is smaller, skip
+pick unvisited with smallest dist: Perth
+
+visit Perth
+mark Perth. dist=50
+neighbours: Stirling, Kinross, Dundee
+Stirling is marked
+Kinross is marked
+Dundee: 50+22=72. 55 is smaller, skip
+pick unvisited with smallest dist: Dundee
+
+visit Dundee
+mark Dundee. dist=55
+done
+
+shortest distance: 55 miles
+shortest path: Edinburgh - Kinross - Dundee

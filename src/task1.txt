@@ -1,0 +1,80 @@
+Task 1
+DFS
+Graph adjacency:
+A:C B D
+B:A C E G
+C:A B D
+D:C A
+E:G F B
+F:G E
+G:F B
+
+we use a boolean array marked[] to track visited nodes.
+when we visit a node, we mark it and recursively visit all its
+unvisited neighbours in the order they appear in the adjacency list.
+
+1. dfs(A)
+mark A. marked = {A}
+neighbours of A: C, B, D
+first unvisited neighbour: C
+
+2.dfs(C)
+mark C. marked = {A, C}
+neighbours of C: A, B, D
+A is already marked
+first unvisited neighbour: B
+
+3.dfs(B)
+mark B. marked = {A, C, B}
+neighbours of B: A, C, E, G
+A is marked
+C is marked
+first unvisited neighbour: E
+
+4.dfs(E)
+mark E. marked = {A, C, B, E}
+neighbours of E: G, F, B
+first unvisited neighbour: G
+
+5.dfs(G)
+mark G. marked = {A, C, B, E, G}
+neighbours of G: F, B
+first unvisited neighbour: F
+
+6.dfs(F)
+mark F. marked = {A, C, B, E, G, F}
+neighbours of F: G, E
+G is marked
+E is marked
+no unvisited neighbours. return to G.
+
+dfs(G)
+remaining neighbours of G: B — B is marked
+no more unvisited neighbours. return to E
+
+dfs(E)
+remaining neighbours of E: F — F is marked. B — B is marked
+no more unvisited neighbours. return to B.
+
+dfs(B)
+remaining neighbours of B: G — G is marked
+no more unvisited neighbours. return to C.
+
+dfs(C)
+remaining neighbours of C: D
+
+dfs(D)
+mark D. marked = {A, C, B, E, G, F, D}
+neighbours of D: C, A
+C is marked
+A is marked
+no unvisited neighbours. return to C.
+
+dfs(C)
+no more neighbours. return to A.
+
+dfs(A):
+remaining neighbours of A: B — marked D — marked
+done
+
+DFS visit order: A - C - B - E - G - F - D
